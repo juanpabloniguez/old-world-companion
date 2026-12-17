@@ -492,17 +492,17 @@ El usuario pidió subfases, pero no dio sus nombres. Estos pasos fueron incorpor
 
 
 
-| Fase | Subfases o pasos, en orden |
+| Fase | Subfases, en orden |
 
 |---|---|
 
-| Estrategia | Inicio de turno; Mando; Conjuración; Reagrupar unidades que huyen |
+| Estrategia | Inicio de turno (Start of Turn); Mando (Command); Conjuración (Conjuration); Reagrupar tropas en huida (Rally Fleeing Troops) |
 
-| Movimiento | Declarar cargas y reacciones; Mover unidades que cargan; Movimientos obligatorios; Resto de movimientos |
+| Movimiento | Declarar cargas y reacciones (Declare Charges & Charge Reactions); Movimientos de carga (Charge Moves); Movimientos obligatorios (Compulsory Moves); Resto de movimientos (Remaining Moves) |
 
-| Disparo | Elegir unidad y objetivo; Resolver impactos y heridas; Salvaciones y retirada de bajas; Resolver pánico |
+| Disparo | Seleccionar unidad y declarar objetivo (Choose Unit & Declare Target); Tirada para impactar (Roll To Hit); Tirada para herir y salvaciones (Roll To Wound & Make Armour Saves); Retirar bajas y realizar pruebas de pánico (Remove Casualties & Make Panic Tests) |
 
-| Combate | Elegir y resolver un combate; Calcular resultado del combate; Chequear desmoralización; Huidas y persecuciones |
+| Combate | Seleccionar y combatir (Choose & Fight Combat); Calcular resultado del combate (Calculate Combat Result); Prueba de desmoralización (Break Test); Persecución y avance (Follow Up & Pursuit) |
 
 
 
@@ -530,6 +530,8 @@ El formulario de recordatorio contiene:
 
 Guardar devuelve a la fase de origen con el recordatorio añadido. Cancelar no añade nada. El ejemplo actual «Revisar efectos activos / Sin subfase · ejemplo» no debe sembrarse automáticamente en todas las fases de una partida real.
 
+Los recordatorios se muestran junto a la subfase asociada o bajo «Recordatorios» si no tienen subfase. En Modo juego son solo de consulta: no tienen casilla y no bloquean el avance.
+
 
 
 \*\*Recomendación de presentación:\*\* situar las notas asociadas junto a su subfase y agrupar las no asociadas bajo «Recordatorios». No convertirlas automáticamente en nuevos pasos bloqueantes.
@@ -544,35 +546,21 @@ Guardar devuelve a la fase de origen con el recordatorio añadido. Cancelar no a
 
 
 
-1\. Cada subfase tiene una casilla.
+1\. En Estrategia y Movimiento, cada subfase tiene una casilla; los pasos descriptivos dentro de la subfase no se marcan individualmente.
 
-2\. No se puede pasar a la siguiente fase mientras quede alguna casilla sin marcar en la fase actual.
+2\. En Disparo y Combate, se muestra una sola casilla al final de la fase para recordar si se han activado todas las unidades. Sus subfases y pasos son únicamente informativos.
 
-3\. Al completarlas todas, habilitar \*\*Siguiente fase\*\*.
+3\. La fase se considera completa cuando todas sus casillas requeridas están marcadas. Al pulsar \*\*Siguiente fase\*\* con tareas pendientes, mostrar una advertencia con la opción de quedarse o continuar de todos modos. Una fase completa avanza sin advertencia.
 
-4\. Mantener el orden Estrategia → Movimiento → Disparo → Combate.
+4\. Mantener el orden Estrategia → Movimiento → Disparo → Combate. En Juego se puede regresar a fases anteriores para consultarlas y corregir sus casillas; la navegación hacia delante sigue el orden.
 
-5\. Tras completar Combate y avanzar, volver a Estrategia y \*\*desmarcar todas las casillas de todas las fases\*\*.
+5\. Tras Combate, preguntar si se inicia un nuevo turno o si la partida ha terminado. Un nuevo turno incrementa el contador, vuelve a Estrategia y limpia las casillas de las cuatro fases. «Partida finalizada» vuelve a Turno 1 y limpia las casillas. Ambas acciones conservan los recordatorios.
 
+El Modo plan permite seleccionar cualquier fase sin modificar la fase activa ni las casillas de Juego. Cambiar entre modos conserva el progreso del turno. El progreso y los recordatorios se mantienen en memoria mientras la aplicación permanece abierta; no se persisten al cerrar la aplicación.
 
+Los recordatorios no tienen casilla y no participan en el bloqueo. Se pueden consultar en ambos modos, pero solo se añaden desde Plan.
 
-La condición de habilitación debe calcularse a partir de las casillas de la fase, no mediante un botón que marque todo por su cuenta. Evitar habilitar accidentalmente una fase sin subfases por una lista vacía no configurada.
-
-
-
-El prototipo usa estados de ejemplo \*\*0 de 4\*\* y \*\*4 de 4\*\* y un botón \*\*Ver fase completada · demo\*\*. Este último es un atajo de demostración y \*\*no debe sustituir las casillas individuales en la versión funcional\*\*.
-
-
-
-El final del prototipo vuelve a Estrategia pendiente, pero sigue mostrando «Turno 1»: no existe un incremento real del turno. \*\*Recomendación Flutter:\*\* incrementar el número de turno al cerrar el ciclo; la mecánica de alternancia entre jugadores no se ha definido.
-
-
-
-\*\*Recomendación de estado:\*\* separar la fase consultada en Plan de la fase activa de Juego, para que consultar libremente el plan no eluda el bloqueo. Conservar los recordatorios al iniciar el siguiente turno; el reinicio solicitado afecta a casillas, no a las notas.
-
-
-
-\*\*Pendientes:\*\* si los recordatorios tienen casillas propias, si cuentan para bloquear, edición/borrado de notas, navegación hacia atrás en Juego y comportamiento exacto al cambiar de modo.
+\*\*Pendiente fuera de este paso:\*\* editar y borrar recordatorios, y persistir recordatorios/progreso tras cerrar la aplicación.
 
 
 
@@ -1032,15 +1020,21 @@ No guardar un total y su desglose como dos fuentes independientes que puedan div
 
 | Puntos de Victoria | Las sumas afectan solo al jugador correspondiente; deshacer revierte la última suma y reiniciar borra ese contador y su historial |
 
-| Juego con tres de cuatro casillas | Siguiente fase deshabilitada |
+| Juego con una subfase pendiente | Al pedir avanzar, advertir y ofrecer quedarse o continuar |
 
-| Juego con cuatro de cuatro | Siguiente fase habilitada |
+| Juego con todas las casillas requeridas marcadas | Avanzar sin mostrar advertencia |
 
-| Completar Combate y avanzar | Estrategia activa y todas las casillas de las cuatro fases desmarcadas |
+| Avanzar desde Combate | Preguntar si iniciar turno siguiente (incrementa turno) o finalizar partida (vuelve a Turno 1); limpiar casillas en ambos casos |
 
 | Plan sin casillas completadas | Navegación libre |
 
 | Crear recordatorio sin subfase | Se guarda asociado a la fase, sin exigir una subfase |
+
+| Recordatorio en Modo juego | Visible, sin casilla y sin bloquear el avance |
+
+| Cambiar entre modos | El modo Plan puede consultar otra fase sin cambiar fase ni progreso de Juego |
+
+| Volver a abrir Fases mientras la app sigue abierta | Conservar turno, progreso y recordatorios |
 
 | Elegir Nuln en una versión funcional | Fondo #15181D y acento #91ADCB; no el acento rosa antiguo |
 

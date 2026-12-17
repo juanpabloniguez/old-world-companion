@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_appearance.dart';
 import 'combat_screen.dart';
 import 'phases_screen.dart';
+import 'phases_session.dart';
 import 'preferences_screen.dart';
 import 'rolls_screen.dart';
 import 'victory_screen.dart';
@@ -12,10 +13,12 @@ class MainMenuScreen extends StatelessWidget {
   const MainMenuScreen({
     super.key,
     required this.appearance,
+    required this.phasesSession,
     required this.onAppearanceChanged,
   });
 
   final AppAppearance appearance;
+  final PhasesSession phasesSession;
   final ValueChanged<AppAppearance> onAppearanceChanged;
 
   @override
@@ -49,7 +52,7 @@ class MainMenuScreen extends StatelessWidget {
         'Fases',
         'Planifica y recorre cada turno',
         Icons.view_timeline_outlined,
-        const PhasesScreen(),
+        PhasesScreen(session: phasesSession),
       ),
       (
         'Preferencias',

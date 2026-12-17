@@ -34,17 +34,22 @@
 - Los nombres ingleses de conjuros son canónicos. Las traducciones españolas dudosas se dejan vacías y la interfaz debe usar el inglés como fallback hasta verificarlas.
 - La ficha de mago permite seleccionar varios saberes disponibles para su facción y marca individualmente los conjuros elegidos; al editar, se restauran las elecciones guardadas y no se restringen por nivel.
 - En Puntos de Victoria, las cantidades personalizadas deben ser enteros positivos. Deshacer y reiniciar operan por separado en cada jugador; reiniciar también elimina el historial de deshacer de ese jugador.
+- En Fases, Estrategia y Movimiento requieren marcar cada subfase; los pasos descriptivos no tienen casillas. Disparo y Combate usan una única casilla para recordar la activación de todas las unidades.
+- Los recordatorios de Plan se consultan también en Juego, pero no tienen casilla ni bloquean el avance. Se pueden asociar opcionalmente a una subfase.
+- Juego conserva su fase activa y progreso al cambiar de modo; permite volver a fases anteriores para consultar y corregir. Avanzar con tareas pendientes requiere confirmar en una advertencia.
+- Al avanzar desde Combate se pregunta si iniciar otro turno o terminar la partida. El turno siguiente incrementa el contador; finalizar vuelve a Turno 1. Ambas opciones limpian el progreso y conservan los recordatorios.
+- El progreso de Fases y sus recordatorios se guardan en memoria durante la ejecución de la aplicación y se pierden al cerrarla; no se añade persistencia SQLite en este paso.
 
 ## Pendientes
 
 - La propuesta indica que el gestor de partidas queda fuera del MVP, pero el diseño lo incluye dentro de «Fases, recordatorios y partidas guardadas». Se adopta el diseño, pero conviene confirmar y documentar esta decisión con el tutor si procede.
 - No se han especificado las fórmulas, límites y casos especiales exactos del resto de calculadoras.
 - No se han definido los valores predeterminados de puntos de victoria.
-- No se han definido las fases ni los pasos predeterminados concretos de la checklist.
+- Queda pendiente validar reglamentariamente los nombres y los pasos descriptivos de las subfases.
 - Queda pendiente verificar las traducciones españolas dudosas de los nombres de conjuros antes de incorporarlas al catálogo.
 - No se han detallado las pantallas, componentes visuales, navegación final ni criterios de accesibilidad.
 - No se ha definido la estrategia concreta de pruebas automatizadas y manuales.
 - No se han fijado versiones de Flutter, Dart, Android SDK ni versión mínima de Android.
 - No se ha concretado el formato de la fecha de las partidas ni si se podrá editar o eliminar información guardada.
 - No se han definido las licencias concretas de las dependencias ni el contenido propio que se utilizará para los datos de referencia.
-- La lógica y la interfaz de Impactar/Herir, incluyendo Combate y Disparo, los resultados de combate y el contador de Puntos de Victoria están implementados y probados. El contador suma por jugador, permite deshacer la última suma y reiniciarlo de forma independiente. La base de datos v2, el catálogo inicial y el CRUD de magos con saberes y conjuros están conectados y cubiertos con pruebas de widget. La lógica del resto de calculadoras, la persistencia de preferencias, los formularios de recordatorios y el bloqueo del modo Juego se incorporarán en pasos posteriores.
+- La lógica y la interfaz de Impactar/Herir, incluyendo Combate y Disparo, los resultados de combate, el contador de Puntos de Victoria y el seguimiento de fases están implementados y probados. Fases tiene modos Plan/Juego, recordatorios en memoria, seguimiento por subfase o activación de unidades, advertencia al avanzar incompleto y ciclo de turnos. La base de datos v2, el catálogo inicial y el CRUD de magos con saberes y conjuros están conectados y cubiertos con pruebas de widget. La lógica del resto de calculadoras, la persistencia de preferencias, la persistencia de progreso tras cerrar la app y la edición/borrado de recordatorios se incorporarán en pasos posteriores.

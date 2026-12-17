@@ -56,6 +56,7 @@ El MVP funcionará sin conexión y guardará los datos en el dispositivo.
 - En `combat_screen`, Heridas sin Salvar es un botón acumulable y aparece junto a Bono por Filas y Otros debajo de los checkboxes.
 - Los rangos mostrados de Liderazgo están limitados a tiradas naturales entre 2 y 12.
 - `victory_screen` suma cantidades predefinidas y personalizadas positivas por jugador; cada jugador puede deshacer su última suma o reiniciar su contador sin afectar al otro.
+- `phases_screen` ofrece modos Plan y Juego; los pasos descriptivos no son casillas, y las fases de Disparo/Combate usan una única casilla de activación de unidades. Los recordatorios se comparten entre modos sin bloquear el avance; el estado permanece en memoria durante la ejecución de la app. El cambio de turno y el fin de partida reinician las casillas según corresponda.
 - `preferences_screen` mantiene sincronizado el selector de apariencia con el cambio de tema mientras la pantalla está abierta.
 - SQLite usa el esquema v2 con catálogo de facciones, saberes, conjuros y relaciones; `WizardRepository` persiste magos con varios saberes y sus conjuros seleccionados. `wizards_screen` permite crear, listar, editar y borrar magos; los formularios muestran los saberes permitidos y sus conjuros, restauran selecciones al editar y usan el inglés como fallback cuando no hay traducción. Hay pruebas widget para creación, edición y borrado.
 - La configuración Android usa Android Gradle Plugin 9.1.1 y Gradle 9.5.0 para cumplir los requisitos de Flutter.
