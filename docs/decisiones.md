@@ -33,6 +33,7 @@
 - La base SQLite pasa a versión 2 con tablas normalizadas para facciones, saberes, conjuros, accesos, magos, saberes conocidos y conjuros seleccionados; las claves foráneas mantienen la consistencia.
 - Los nombres ingleses de conjuros son canónicos. Las traducciones españolas dudosas se dejan vacías y la interfaz debe usar el inglés como fallback hasta verificarlas.
 - La ficha de mago permite seleccionar varios saberes disponibles para su facción y marca individualmente los conjuros elegidos; al editar, se restauran las elecciones guardadas y no se restringen por nivel.
+- En Puntos de Victoria, las cantidades personalizadas deben ser enteros positivos. Deshacer y reiniciar operan por separado en cada jugador; reiniciar también elimina el historial de deshacer de ese jugador.
 
 ## Pendientes
 
@@ -46,4 +47,4 @@
 - No se han fijado versiones de Flutter, Dart, Android SDK ni versión mínima de Android.
 - No se ha concretado el formato de la fecha de las partidas ni si se podrá editar o eliminar información guardada.
 - No se han definido las licencias concretas de las dependencias ni el contenido propio que se utilizará para los datos de referencia.
-- La lógica y la interfaz de Impactar/Herir, incluyendo Combate y Disparo, y la pantalla de Resultados de Combate están implementadas y probadas. La base de datos v2, el catálogo inicial y el CRUD de magos con saberes y conjuros están conectados y cubiertos con pruebas de widget. La lógica del resto de calculadoras, la persistencia de preferencias, los formularios de recordatorios y el bloqueo del modo Juego se incorporarán en pasos posteriores.
+- La lógica y la interfaz de Impactar/Herir, incluyendo Combate y Disparo, los resultados de combate y el contador de Puntos de Victoria están implementados y probados. El contador suma por jugador, permite deshacer la última suma y reiniciarlo de forma independiente. La base de datos v2, el catálogo inicial y el CRUD de magos con saberes y conjuros están conectados y cubiertos con pruebas de widget. La lógica del resto de calculadoras, la persistencia de preferencias, los formularios de recordatorios y el bloqueo del modo Juego se incorporarán en pasos posteriores.

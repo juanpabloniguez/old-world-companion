@@ -52,7 +52,7 @@ En el momento de documentarlo existen \*\*31 pantallas/estados principales, 14 p
 
 | Combate | Dos contadores ilustrativos, siete bonos por bando, feedback +1, resultado 7–4 y Liderazgo 8 | Sumas, cálculo del ganador, diferencia y clasificación de tiradas |
 
-| Victoria | Dos contadores a cero, incrementos y entrada personalizada de ejemplo | Entrada por teclado y actualización del jugador correcto |
+| Victoria | Dos contadores a cero, incrementos y entrada personalizada de ejemplo | Sumas estándar y personalizadas; deshacer la última suma y reiniciar independientemente cada jugador |
 
 | Impactar/Herir | Dos vistas con valores, reglas y resultados de ejemplo | Edición numérica y cálculo reactivo |
 
@@ -306,9 +306,13 @@ Dos bloques verticales: \*\*Jugador 1\*\* y \*\*Jugador 2\*\*. Cada uno muestra 
 
 \- \*\*Personalizado\*\* abre una entrada numérica mediante el teclado.
 
-\- Confirmar añade la cantidad al contador del jugador de origen.
+\- Solo se aceptan enteros positivos; confirmar añade la cantidad al contador del jugador de origen.
 
 \- Cancelar no altera ningún contador.
+
+\- \*\*Deshacer\*\* restaura el total previo a la última adición de ese jugador; cada jugador mantiene su propio historial.
+
+\- \*\*Reiniciar\*\* devuelve a cero el contador de ese jugador y limpia su historial de deshacer.
 
 
 
@@ -1025,6 +1029,8 @@ No guardar un total y su desglose como dos fuentes independientes que puedan div
 | Cancelar borrado | El mago permanece |
 
 | Eliminar último mago | Estado vacío y acción Crear mago |
+
+| Puntos de Victoria | Las sumas afectan solo al jugador correspondiente; deshacer revierte la última suma y reiniciar borra ese contador y su historial |
 
 | Juego con tres de cuatro casillas | Siguiente fase deshabilitada |
 
